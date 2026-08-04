@@ -1,6 +1,7 @@
 // 1-based indexing -> left child = 2*i
 //                  -> right child = 2*i + 1
 //                  -> parent = Math.floor(i/2)
+//                  -> leafNode -> ((n/2)+1)node to nth node;
 
 function swap(arr, a, b){
     const temp = arr[a];
@@ -85,6 +86,7 @@ class Heap {
         }
     }
 
+
     printHeap() {
         for (let i = 1; i < this.arr.length; i++) {
             process.stdout.write(this.arr[i] + " ");
@@ -92,11 +94,57 @@ class Heap {
     }
 }
 
-const h = new Heap();
-h.insert(50);
-h.insert(55);
-h.insert(53);
-h.insert(52);
-h.insert(54);
-h.delete();
-h.printHeap();
+function heapify(arr){
+    /*
+        Leaf node are from (n/2)+1 to n node
+        So we will start from (n/2)th node and go to 1st node and check if the heap condition is satisfied or not
+        If not then we will swap the node with its largest child and again check for that child node if it satisfies the heap condition or not
+    */
+
+        const n = arr.length-1;
+
+        for(let i = Math.floor(n/2); i > 0; i-- ){
+            let current = i
+            
+
+            while(true){
+                console.log('Infinite')
+                let largest = current;
+                const leftChildIndex = 2*current;
+                const rightChildIndex = 2*current + 1;
+
+                if(leftChildIndex <= arr.length && arr[leftChildIndex] > arr[largest]){
+                    largest = leftChildIndex;
+                }
+
+                if(rightChildIndex <= arr.length && arr[rightChildIndex] > arr[largest] ){
+                    largest = rightChildIndex;
+                }
+
+                if(largest === current){
+                    break;
+                }
+
+                swap(arr, current, largest);
+                current = largest;
+            }
+
+        }
+}
+
+// const h = new Heap();
+// h.insert(50);
+// h.insert(55);
+// h.insert(53);
+// h.insert(52);
+// h.insert(54);
+// h.delete();
+// h.printHeap();
+
+
+const arr = [-1, 54,53,55,52,50];
+heapify(arr);
+
+for(let i = 1; i < arr.length; i++){
+    process.stdout.write(arr[i]+ " ")
+}
